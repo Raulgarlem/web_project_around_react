@@ -1,81 +1,83 @@
 # Around The U.S. — React
 
-Aplicación web responsiva que presenta una galería de lugares y un perfil de usuario. Este proyecto migra la interfaz de **Around The U.S.** a una arquitectura basada en componentes reutilizables de React y utiliza TypeScript para modelar de forma explícita los datos y las propiedades de cada componente.
+**English** | [Español](README.es.md)
 
-[Repositorio en GitHub](https://github.com/Raulgarlem/web_project_around_react)
+A responsive web application featuring a user profile and a gallery of places. This project migrates the **Around The U.S.** interface to an architecture based on reusable React components and uses TypeScript to explicitly model application data and component properties.
 
-## Descripción
+[GitHub repository](https://github.com/Raulgarlem/web_project_around_react)
 
-La aplicación muestra un perfil y una colección de tarjetas creadas a partir de datos tipados. El usuario puede abrir ventanas emergentes para editar el perfil, actualizar el avatar, añadir una tarjeta o ampliar una fotografía.
+## Overview
 
-El objetivo técnico de esta etapa es transformar una interfaz construida previamente con HTML y programación orientada a objetos en una aplicación declarativa con React. La solución divide la interfaz en componentes pequeños, mantiene los tipos compartidos en un módulo central y utiliza el estado para controlar qué ventana emergente se muestra.
+The application displays a user profile and a collection of cards generated from typed data. Users can open popups to edit the profile, update the avatar, add a card, or view a larger version of a photograph.
 
-## Funcionalidades
+The main technical goal of this stage is to transform an interface previously built with HTML and object-oriented programming into a declarative React application. The solution divides the interface into focused components, keeps shared types in a central module, and uses state to control which popup is displayed.
 
-- Renderizado dinámico de tarjetas mediante `Array.map()`.
-- Componentes reutilizables con propiedades tipadas.
-- Ventanas emergentes controladas mediante el hook `useState`.
-- Apertura de los formularios para editar el perfil, cambiar el avatar y añadir tarjetas.
-- Vista ampliada de cada fotografía con título descriptivo.
-- Cierre de las ventanas emergentes desde su botón de cierre.
-- Formularios preparados para una futura integración con estado y API.
-- Diseño adaptativo para escritorio y dispositivos móviles.
-- Textos alternativos y etiquetas accesibles en imágenes y controles.
+## Features
 
-> En esta etapa los datos son ficticios y los formularios todavía no modifican la información. La validación, el envío de formularios y la persistencia mediante API forman parte de la evolución posterior del proyecto.
+- Dynamic card rendering with `Array.map()`.
+- Reusable components with typed props.
+- Popup visibility controlled with the `useState` hook.
+- Forms for editing the profile, updating the avatar, and adding cards.
+- Expanded image view with a descriptive caption.
+- Popup closing through a shared close control.
+- Forms prepared for future state management and API integration.
+- Responsive layout for desktop and mobile screens.
+- Alternative text and accessible labels for images and controls.
 
-## Tecnologías utilizadas
+> At this stage, the application uses mock data and the forms do not modify information yet. Validation, form submission, and API persistence are planned for a later stage of the project.
 
-| Tecnología | Uso en el proyecto |
-| ---------- | ------------------- |
-| React | Componentización, composición con `children`, eventos y renderizado declarativo |
-| TypeScript | Tipado de tarjetas, configuraciones de ventanas emergentes, props y funciones callback |
-| Vite | Entorno de desarrollo, Hot Module Replacement y compilación de producción |
-| HTML5 / TSX | Estructura semántica de la interfaz y formularios |
-| CSS3 | Diseño responsivo, Grid, Flexbox y estados visuales |
-| BEM | Convención para organizar y reutilizar las clases CSS |
-| ESLint | Análisis estático y mantenimiento de la calidad del código |
-| Git y GitHub | Control de versiones y publicación del código fuente |
+## Technologies
 
-## Habilidades demostradas
+| Technology | Use in the project |
+| ---------- | ------------------ |
+| React | Component composition, `children`, events, and declarative rendering |
+| TypeScript | Typed cards, popup configurations, props, and callback functions |
+| Vite | Development environment, Hot Module Replacement, and production builds |
+| HTML5 / TSX | Semantic interface and form structure |
+| CSS3 | Responsive design, Grid, Flexbox, and interaction states |
+| BEM | Predictable and reusable CSS class organization |
+| ESLint | Static analysis and code-quality checks |
+| Git and GitHub | Version control and source-code publishing |
 
-- Migración de una interfaz HTML a componentes funcionales de React.
-- Diseño de componentes con responsabilidades claramente delimitadas.
-- Comunicación entre componentes mediante props y callbacks tipados.
-- Composición de interfaces mediante la prop `children`.
-- Gestión de estado de interfaz con `useState`.
-- Renderizado de colecciones con claves estables.
-- Modelado de entidades y configuraciones con interfaces y tipos de TypeScript.
-- Renderizado condicional y generación dinámica de clases CSS.
-- Organización escalable de archivos por componente.
-- Reutilización de una base visual existente sin acoplarla a la manipulación directa del DOM.
-- Configuración de scripts de desarrollo, linting y compilación.
+## Skills demonstrated
 
-## Arquitectura de componentes
+- Migrating an HTML interface to functional React components.
+- Designing components with clearly defined responsibilities.
+- Communicating between components through typed props and callbacks.
+- Composing interfaces through the `children` prop.
+- Managing interface state with `useState`.
+- Rendering collections with stable keys.
+- Modeling entities and configurations with TypeScript interfaces and types.
+- Conditional rendering and dynamic CSS class generation.
+- Organizing files by component for improved scalability.
+- Reusing an existing visual foundation without direct DOM manipulation.
+- Configuring development, linting, and production build scripts.
 
-| Componente | Responsabilidad |
-| ---------- | --------------- |
-| `App` | Compone la estructura principal de la aplicación |
-| `Header` | Presenta el logotipo del proyecto |
-| `Main` | Conserva el estado del popup y coordina el perfil, las tarjetas y las ventanas emergentes |
-| `Card` | Representa una tarjeta y solicita la apertura de su imagen ampliada |
-| `Popup` | Proporciona la estructura común, el cierre y las clases dinámicas de las ventanas emergentes |
-| `NewCard` | Contiene el formulario visual para una nueva tarjeta |
-| `EditProfile` | Contiene el formulario visual para editar nombre y descripción |
-| `EditAvatar` | Contiene el formulario visual para actualizar el avatar |
-| `ImagePopup` | Muestra una fotografía ampliada y su leyenda |
-| `Footer` | Presenta la información de copyright |
+## Component architecture
 
-El estado `popup` almacena una configuración con los elementos que necesita la ventana activa. Cuando su valor es `null`, no se renderiza ninguna ventana. Esta estrategia permite reutilizar un único contenedor `Popup` con diferentes contenidos.
+| Component | Responsibility |
+| --------- | -------------- |
+| `App` | Composes the main application structure |
+| `Header` | Displays the project logo |
+| `Main` | Owns popup state and coordinates the profile, cards, and popups |
+| `Card` | Represents one card and requests its expanded image view |
+| `Popup` | Provides the shared popup structure, close control, and dynamic classes |
+| `NewCard` | Contains the visual form for creating a card |
+| `EditProfile` | Contains the visual form for editing the name and description |
+| `EditAvatar` | Contains the visual form for updating the avatar |
+| `ImagePopup` | Displays an expanded photograph and its caption |
+| `Footer` | Displays copyright information |
 
-## Estructura del proyecto
+The `popup` state stores the configuration required by the active popup. When its value is `null`, no popup is rendered. This approach allows one `Popup` container to be reused with different content.
+
+## Project structure
 
 ```text
 web_project_around_react/
 ├── public/
-│   ├── blocks/                 # Estilos organizados con BEM
-│   ├── images/                 # Imágenes e iconos de la interfaz
-│   └── vendor/                 # Normalize y fuentes tipográficas
+│   ├── blocks/                 # BEM-organized styles
+│   ├── images/                 # Interface images and icons
+│   └── vendor/                 # Normalize and font files
 ├── src/
 │   ├── components/
 │   │   ├── App.tsx
@@ -103,60 +105,60 @@ web_project_around_react/
 └── vite.config.ts
 ```
 
-## Decisiones técnicas
+## Technical decisions
 
-- `CardData` centraliza el modelo utilizado por las tarjetas ficticias.
-- `PopupConfig` permite representar distintos tipos de ventanas con una sola variable de estado.
-- `Popup` recibe contenido mediante `children`, evitando duplicar la estructura del fondo, el contenedor y el botón de cierre.
-- La ausencia de título identifica el popup de imagen y aplica su variante visual correspondiente.
-- Las tarjetas usan su identificador `_id` como clave estable durante el renderizado.
-- Los manejadores `handleOpenPopup` y `handleClosePopup` centralizan las transiciones del estado.
-- Los recursos estáticos se sirven desde `public` y los estilos conservan la metodología BEM del proyecto original.
+- `CardData` centralizes the data model used by the mock cards.
+- `PopupConfig` represents different popup types with a single state variable.
+- `Popup` receives content through `children`, preventing duplication of the overlay, container, and close button.
+- A missing title identifies the image popup and applies its corresponding visual variant.
+- Cards use their `_id` value as a stable rendering key.
+- `handleOpenPopup` and `handleClosePopup` centralize popup state transitions.
+- Static resources are served from `public`, while styles retain the BEM methodology used by the original project.
 
-## Instalación y ejecución local
+## Local setup
 
-1. Clona el repositorio:
+1. Clone the repository:
 
    ```bash
    git clone git@github.com:Raulgarlem/web_project_around_react.git
    cd web_project_around_react
    ```
 
-2. Instala las dependencias:
+2. Install dependencies:
 
    ```bash
    npm install
    ```
 
-3. Inicia el servidor de desarrollo:
+3. Start the development server:
 
    ```bash
    npm run dev
    ```
 
-4. Abre `http://localhost:3000` si el navegador no se abre automáticamente.
+4. Open `http://localhost:3000` if the browser does not open automatically.
 
-## Scripts disponibles
+## Available scripts
 
-| Comando | Descripción |
+| Command | Description |
 | ------- | ----------- |
-| `npm run dev` | Inicia Vite en modo desarrollo |
-| `npm run build` | Comprueba TypeScript y genera la versión de producción |
-| `npm run lint` | Analiza el código con ESLint |
-| `npm run preview` | Sirve localmente la compilación de producción |
+| `npm run dev` | Starts Vite in development mode |
+| `npm run build` | Checks TypeScript and generates a production build |
+| `npm run lint` | Analyzes the source code with ESLint |
+| `npm run preview` | Serves the production build locally |
 
-## Próximas mejoras
+## Planned improvements
 
-- Integrar la API REST de Around The U.S.
-- Cargar el perfil y las tarjetas desde el servidor.
-- Gestionar los formularios como componentes controlados.
-- Implementar validación y estados de envío.
-- Añadir, eliminar y marcar tarjetas como favoritas.
-- Cerrar popups al presionar `Escape` o hacer clic en el fondo.
-- Añadir pruebas automatizadas de componentes e interacciones.
-- Configurar despliegue continuo mediante GitHub Actions.
+- Integrate the Around The U.S. REST API.
+- Load the profile and cards from the server.
+- Manage forms as controlled components.
+- Implement validation and submission states.
+- Add, remove, and like cards.
+- Close popups by pressing `Escape` or clicking the overlay.
+- Add automated component and interaction tests.
+- Configure continuous deployment with GitHub Actions.
 
-## Autor
+## Author
 
 **Raúl García Lemus**
 
