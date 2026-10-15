@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import avatar from '/images/avatar.jpg';
+import { useContext } from 'react';
+import CurrentUserContext from '../../contexts/CurrentUserContext';
 import type { CardData, PopupConfig } from '../../types/types.ts';
 import Card from './Card/Card';
 import Popup from './Popup/Popup';
@@ -7,29 +7,25 @@ import EditAvatar from './Popup/EditAvatar/EditAvatar';
 import EditProfile from './Popup/EditProfile/EditProfile';
 import NewCard from './Popup/NewCard/NewCard';
 
-const cards: CardData[] = [
-  {
-    isLiked: false,
-    _id: '5d1f0611d321eb4bdcd707dd',
-    name: 'Yosemite Valley',
-    link: 'https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_yosemite.jpg',
-    owner: '5d1f0611d321eb4bdcd707dd',
-    createdAt: '2019-07-05T08:10:57.741Z',
-  },
-  {
-    isLiked: false,
-    _id: '5d1f064ed321eb4bdcd707de',
-    name: 'Lake Louise',
-    link: 'https://practicum-content.s3.us-west-1.amazonaws.com/web-code/moved_lake-louise.jpg',
-    owner: '5d1f0611d321eb4bdcd707dd',
-    createdAt: '2019-07-05T08:11:58.324Z',
-  },
-];
+type MainProps = {
+  cards: CardData[];
+  popup: PopupConfig | null;
+  handleOpenPopup: (popup: PopupConfig) => void;
+  handleClosePopup: () => void;
+  handleCardLike: (card: CardData) => Promise<void>;
+  handleCardDelete: (card: CardData) => void;
+};
 
-console.log(cards);
-
-export default function Main(): React.JSX.Element {
-  const [popup, setPopup] = useState<PopupConfig | null>(null);
+export default function Main(props: MainProps): React.JSX.Element {
+  const {
+    cards,
+    popup,
+    handleOpenPopup,
+    handleClosePopup,
+    handleCardLike,
+    handleCardDelete,
+  } = props;
+  const { currentUser } = useContext(CurrentUserContext);
 
   const newCardPopup: PopupConfig = {
     title: 'Nuevo lugar',
@@ -46,14 +42,6 @@ export default function Main(): React.JSX.Element {
     children: <EditAvatar />,
   };
 
-  function handleOpenPopup(popup: PopupConfig): void {
-    setPopup(popup);
-  }
-
-  function handleClosePopup(): void {
-    setPopup(null);
-  }
-
   return (
     <main className='content'>
       <section className='profile page__section'>
@@ -64,20 +52,20 @@ export default function Main(): React.JSX.Element {
           onClick={() => handleOpenPopup(editAvatarPopup)}
         >
           <img
-            src={avatar}
-            alt='Avatar del perfil'
+            src={currentUser?.avatar}
+            alt={currentUser?.name ?? 'Avatar del perfil'}
             className='profile__image'
           />
         </button>
         <div className='profile__info'>
-          <h1 className='profile__title'>Jacques Cousteau</h1>
+          <h1 className='profile__title'>{currentUser?.name}</h1>
           <button
             className='profile__edit-button'
             type='button'
             aria-label='Editar perfil'
             onClick={() => handleOpenPopup(editProfilePopup)}
           ></button>
-          <p className='profile__description'>Explorador</p>
+          <p className='profile__description'>{currentUser?.about}</p>
         </div>
         <button
           className='profile__add-button'
@@ -94,6 +82,8 @@ export default function Main(): React.JSX.Element {
               key={card._id}
               card={card}
               handleOpenPopup={handleOpenPopup}
+              handleCardLike={handleCardLike}
+              handleCardDelete={handleCardDelete}
             />
           ))}
         </ul>

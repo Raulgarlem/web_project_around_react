@@ -144,6 +144,14 @@
   object-fit: contain;
 }
 
+.popup__form_type_confirmation {
+  margin-top: 38px;
+}
+
+.popup__button_type_confirmation {
+  margin-top: 0;
+}
+
 .popup__caption {
   font-size: 12px;
   line-height: 15px;

@@ -2,36 +2,43 @@
 
 **English** | [Español](README.es.md)
 
-A responsive web application featuring a user profile and a gallery of places. This project migrates the **Around The U.S.** interface to an architecture based on reusable React components and uses TypeScript to explicitly model application data and component properties.
+A responsive photo-sharing application connected to a REST API. The project uses reusable React components, strict TypeScript models, global context, lifted state, and declarative updates to manage a user profile and a personal gallery of places.
 
 [GitHub repository](https://github.com/Raulgarlem/web_project_around_react)
 
 ## Overview
 
-The application displays a user profile and a collection of cards generated from typed data. Users can open popups to edit the profile, update the avatar, add a card, or view a larger version of a photograph.
+The application loads the signed-in user and cards from the server. Users can update their profile and avatar, publish new places, like or unlike cards, remove their own cards after confirmation, and open photographs in an expanded view.
 
-The main technical goal of this stage is to transform an interface previously built with HTML and object-oriented programming into a declarative React application. The solution divides the interface into focused components, keeps shared types in a central module, and uses state to control which popup is displayed.
+The main technical goal is to coordinate remote data and interface state without manipulating the DOM directly. `App` owns the shared state and API workflows, `CurrentUserContext` exposes user-related actions, and specialized popup components manage form input and submission.
 
 ## Features
 
-- Dynamic card rendering with `Array.map()`.
-- Reusable components with typed props.
-- Popup visibility controlled with the `useState` hook.
-- Forms for editing the profile, updating the avatar, and adding cards.
+- Initial profile and card loading with `Promise.all()`.
+- Live synchronization with a REST API.
+- Profile and avatar updates.
+- Creation of new cards at the beginning of the gallery.
+- Like and unlike operations with declarative state replacement.
+- Protected card deletion with an explicit confirmation popup.
+- Controlled and uncontrolled React forms.
+- Client-side validation with accessible error messages.
+- Loading indicators and disabled controls during requests.
+- Popup visibility controlled with lifted React state.
 - Expanded image view with a descriptive caption.
 - Popup closing through a shared close control.
-- Forms prepared for future state management and API integration.
 - Responsive layout for desktop and mobile screens.
 - Alternative text and accessible labels for images and controls.
-
-> At this stage, the application uses mock data and the forms do not modify information yet. Validation, form submission, and API persistence are planned for a later stage of the project.
 
 ## Technologies
 
 | Technology | Use in the project |
 | ---------- | ------------------ |
 | React | Component composition, `children`, events, and declarative rendering |
-| TypeScript | Typed cards, popup configurations, props, and callback functions |
+| React Context API | Shared user data and mutation handlers without prop drilling |
+| React Hooks | State, effects, context consumption, and DOM references with `useState`, `useEffect`, `useContext`, and `useRef` |
+| TypeScript | Strict API models, form payloads, context contracts, props, and callbacks |
+| Fetch API / REST | Profile, avatar, card, like, and delete requests |
+| Async JavaScript | `async`/`await`, error handling, `Promise.all`, and loading states |
 | Vite | Development environment, Hot Module Replacement, and production builds |
 | HTML5 / TSX | Semantic interface and form structure |
 | CSS3 | Responsive design, Grid, Flexbox, and interaction states |
@@ -46,6 +53,14 @@ The main technical goal of this stage is to transform an interface previously bu
 - Communicating between components through typed props and callbacks.
 - Composing interfaces through the `children` prop.
 - Managing interface state with `useState`.
+- Lifting shared state from `Main` to the root `App` component.
+- Designing and consuming a typed React context.
+- Loading remote resources once during mounting with `useEffect`.
+- Coordinating concurrent requests with `Promise.all`.
+- Updating immutable collections with `map`, `filter`, and spread syntax.
+- Implementing controlled forms and an uncontrolled form with `useRef`.
+- Building reusable validation and accessible feedback states.
+- Managing asynchronous loading, success, and failure paths.
 - Rendering collections with stable keys.
 - Modeling entities and configurations with TypeScript interfaces and types.
 - Conditional rendering and dynamic CSS class generation.
@@ -57,18 +72,19 @@ The main technical goal of this stage is to transform an interface previously bu
 
 | Component | Responsibility |
 | --------- | -------------- |
-| `App` | Composes the main application structure |
+| `App` | Owns global state, performs API requests, provides context, and coordinates mutations |
 | `Header` | Displays the project logo |
-| `Main` | Owns popup state and coordinates the profile, cards, and popups |
-| `Card` | Represents one card and requests its expanded image view |
+| `Main` | Consumes the user context and renders the profile, cards, and active popup |
+| `Card` | Consumes context, renders ownership-aware controls, and handles card interactions |
 | `Popup` | Provides the shared popup structure, close control, and dynamic classes |
 | `NewCard` | Contains the visual form for creating a card |
 | `EditProfile` | Contains the visual form for editing the name and description |
 | `EditAvatar` | Contains the visual form for updating the avatar |
 | `ImagePopup` | Displays an expanded photograph and its caption |
+| `RemoveCard` | Confirms a destructive card deletion before the API request |
 | `Footer` | Displays copyright information |
 
-The `popup` state stores the configuration required by the active popup. When its value is `null`, no popup is rendered. This approach allows one `Popup` container to be reused with different content.
+The root `App` component stores `currentUser`, `cards`, `popup`, and `isLoading`. `CurrentUserContext.Provider` distributes the user and form actions, while typed callbacks pass card operations to `Main` and `Card`. When `popup` is `null`, no modal is rendered.
 
 ## Project structure
 
@@ -93,10 +109,23 @@ web_project_around_react/
 │   │       │   ├── EditProfile/
 │   │       │   ├── ImagePopup/
 │   │       │   ├── NewCard/
+│   │       │   ├── RemoveCard/
 │   │       │   └── Popup.tsx
 │   │       └── Main.tsx
+│   ├── contexts/
+│   │   └── CurrentUserContext.tsx
+│   ├── interfaces/
+│   │   ├── ApiConfig.ts
+│   │   ├── CardData.ts
+│   │   ├── CurrentUserContextType.ts
+│   │   ├── FormData.ts
+│   │   ├── ModalData.ts
+│   │   └── UserData.ts
 │   ├── types/
-│   │   └── types.ts
+│   │   └── types.ts            # Typed export barrel
+│   ├── utils/
+│   │   ├── api.ts
+│   │   └── validation.ts
 │   ├── index.css
 │   └── main.tsx
 ├── eslint.config.js
@@ -107,12 +136,16 @@ web_project_around_react/
 
 ## Technical decisions
 
-- `CardData` centralizes the data model used by the mock cards.
+- The application exports one configured API instance; components never create API clients.
+- Strict interfaces mirror the server responses and form payloads.
+- `CurrentUserContext` prevents user data and form actions from being passed through every component level.
+- State is lifted to `App` so successful requests can update local data and close popups centrally.
 - `PopupConfig` represents different popup types with a single state variable.
 - `Popup` receives content through `children`, preventing duplication of the overlay, container, and close button.
 - A missing title identifies the image popup and applies its corresponding visual variant.
-- Cards use their `_id` value as a stable rendering key.
-- `handleOpenPopup` and `handleClosePopup` centralize popup state transitions.
+- Cards use `_id` as a stable key and compare `owner` with the current user before showing delete controls.
+- Collection updates use immutable `map`, `filter`, and spread operations.
+- Forms disable submission while invalid or loading and expose errors through `aria-describedby` and `aria-live`.
 - Static resources are served from `public`, while styles retain the BEM methodology used by the original project.
 
 ## Local setup
@@ -149,13 +182,12 @@ web_project_around_react/
 
 ## Planned improvements
 
-- Integrate the Around The U.S. REST API.
-- Load the profile and cards from the server.
-- Manage forms as controlled components.
-- Implement validation and submission states.
-- Add, remove, and like cards.
+- Move API credentials to environment variables for deployment.
+- Add optimistic UI updates with rollback strategies.
+- Present API errors through user-facing notifications.
 - Close popups by pressing `Escape` or clicking the overlay.
 - Add automated component and interaction tests.
+- Add authentication and route protection.
 - Configure continuous deployment with GitHub Actions.
 
 ## Author
